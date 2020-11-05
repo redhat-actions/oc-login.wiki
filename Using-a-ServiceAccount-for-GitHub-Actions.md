@@ -1,3 +1,12 @@
+### Table of Contents
+
+- [Background](#background)
+- [Creating the ServiceAccount](#creating-the-serviceaccount)
+- [Configuring the ServiceAccount](#configuring-the-serviceaccount)
+- [Deleting the ServiceAccount](#deleting-the-serviceaccount)
+
+## Background
+
 When logging in to a Kubernetes cluster from an automated environment, it is recommended to use a functional ServiceAccount rather than personal credentials.
 
 The advantages of this approach are:
@@ -8,7 +17,7 @@ The advantages of this approach are:
 
 The disadvantage of this approach is that it requires elevated permissions in order to grant the ServiceAccount the roles it needs.
 
-## Creating the ServiceAccount and getting the token
+## Creating the ServiceAccount
 Also see [How can I create a Service Account for Scripted Access?](https://cookbook.openshift.org/accessing-an-openshift-cluster/how-can-i-create-a-service-account-for-scripted-access.html).
 
 ```bash
