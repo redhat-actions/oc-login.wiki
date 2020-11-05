@@ -1,5 +1,3 @@
-# Using a ServiceAccount for GitHub Actions
-
 When logging in to a Kubernetes cluster from an automated environment, it is recommended to use a functional ServiceAccount rather than personal credentials.
 
 The advantages of this approach are:
