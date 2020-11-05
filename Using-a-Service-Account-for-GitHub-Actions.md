@@ -36,20 +36,22 @@ oc get secret $SECRET_NAME -o jsonpath='{.data.token}{"\n"}';
 
 ## Configuring the Service Account
 
-Now, you have to give your Service Account permissions to make changes to your cluster. By default, it has no permissions. 
+Now, you have to give your Service Account permissions to make changes to your cluster. By default, it has no permissions. Refer to [Understanding and Creating Service Accounts](https://docs.openshift.com/container-platform/4.6/authentication/understanding-and-creating-service-accounts.html#service-accounts-granting-roles_understanding-service-accounts).
 
-Refer to [Understanding and Creating Service Accounts](https://docs.openshift.com/container-platform/4.6/authentication/understanding-and-creating-service-accounts.html#service-accounts-granting-roles_understanding-service-accounts).
-
-You will need permission to edit rolebindings in your namespace in order to edit the Service Account's permissions.
+You will need permission to edit rolebindings in your namespace in order to edit the ServiceSccount's permissions.
 
 If you receive permissions errors when running `oc policy` commands, ask your cluster administrator for help.
 
-For example, to allow your Service Account to apply a manifest:
+Think about what permissions your action's Service Accout needs, and what namespaces it may need those permissions in.
+
+For example, to allow your Service Account to have full `edit` permissions:
 ```bash
 oc policy add-role-to-user edit -z $SA
 ```
 
-Now you can use the Service Account in your workflows.
+See `oc describe clusterrole edit` for what those permissions include.
+
+With the necessary permissions configured, you can now use the Service Account in your workflows.
 
 ## Deleting the Service Account
 
