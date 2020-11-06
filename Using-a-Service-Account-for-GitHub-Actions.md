@@ -38,7 +38,7 @@ oc get secret $SECRET_NAME -o jsonpath='{.data.token}{"\n"}';
 
 Now, you have to give your Service Account permissions to make changes to your cluster. By default, it has no permissions. Refer to [Understanding and Creating Service Accounts](https://docs.openshift.com/container-platform/4.6/authentication/understanding-and-creating-service-accounts.html#service-accounts-granting-roles_understanding-service-accounts).
 
-You will need permission to edit rolebindings in your namespace in order to edit the ServiceSccount's permissions.
+You will need permission to edit rolebindings in your namespace in order to edit the Service Account's permissions.
 
 If you receive permissions errors when running `oc policy` commands, ask your cluster administrator for help.
 
