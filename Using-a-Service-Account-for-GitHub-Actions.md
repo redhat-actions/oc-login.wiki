@@ -34,6 +34,10 @@ oc get secret $SECRET_NAME -o jsonpath='{.data.token}{"\n"}';
 
 ```
 
+Depending on your cluster's authentication provider setup, the token will usually be a [JWT](https://jwt.io) and start with `eyJhb`. 
+
+Some identity providers may base64-encode the token one extra time. In this case, it will start with `ZXlKa`. You will have to decode it using an online tool or `echo "$ENCODED_TOKEN" | base64 -d` before pasting it into the secret.
+
 ## Configuring the Service Account
 
 Now, you have to give your Service Account permissions to make changes to your cluster. By default, it has no permissions. Refer to [Understanding and Creating Service Accounts](https://docs.openshift.com/container-platform/4.6/authentication/understanding-and-creating-service-accounts.html#service-accounts-granting-roles_understanding-service-accounts).
