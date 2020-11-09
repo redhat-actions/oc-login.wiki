@@ -27,7 +27,7 @@ oc create sa $SA
 
 # Now, we have to find the `name` of the secret in which the Service Account's apiserver token is stored.
 # The apiserver token is the first secret. The second secret is for the cluster's container registry.
-export SECRET_NAME=$(oc get sa $SA -o jsonpath='{.secrets[0].name}{"\n"}')
+export SECRET_NAME=$(oc get sa $SA -o jsonpath='{.secrets[0].name}{"\n"}') && echo "Secret: $SECRET_NAME"
 
 # Finally, get the token from the secret.
 oc get secret $SECRET_NAME -o jsonpath='{.data.token}{"\n"}';
