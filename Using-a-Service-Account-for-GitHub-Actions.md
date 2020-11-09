@@ -34,6 +34,8 @@ oc get secret $SECRET_NAME -o jsonpath='{.data.token}{"\n"}';
 
 ```
 
+### A Note about Tokens
+
 Depending on your cluster's authentication provider setup, the token will usually be a JWT. You can use [this tool](https://jwt.io) to test your token is valid. 
 
 Some identity providers may base64-encode the token one extra time. In this case, you will have to decode it using an online tool or `echo "$ENCODED_TOKEN" | base64 -d` before pasting it into the secret.
