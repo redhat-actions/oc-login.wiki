@@ -31,12 +31,12 @@ export SECRETS=$(oc get sa $SA -o jsonpath='{.secrets[*].name}{"\n"}') && echo $
 # Select the one with "token" in the name - the other is for the container registry.
 export SECRET_NAME=$(printf "%s\n" $SECRETS | grep "token") && echo $SECRET_NAME
 
-# Finally, get the token from the secret.
+# Finally, get the token from the secret. See the Troubleshooting note below to check if your token will work.
 export TOKEN=$(oc get secret $SECRET_NAME -o jsonpath='{.data.token}{"\n"}') && echo $TOKEN;
 
 ```
 
-### A Note about Tokens
+### Troubleshooting Tokens
 
 Depending on your cluster's authentication provider setup, the token will usually be a JWT. You can use [this tool](https://jwt.io) to test your token is valid. JWTs always start with `eyJhb`.
 
