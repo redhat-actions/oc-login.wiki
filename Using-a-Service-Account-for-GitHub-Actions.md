@@ -32,7 +32,7 @@ export SECRETS=$(oc get sa $SA -o jsonpath='{.secrets[*].name}{"\n"}') && echo $
 export SECRET_NAME=$(printf "%s\n" $SECRETS | grep "token") && echo $SECRET_NAME
 
 # Finally, get the token from the secret.
-oc get secret $SECRET_NAME -o jsonpath='{.data.token}{"\n"}';
+export TOKEN=$(oc get secret $SECRET_NAME -o jsonpath='{.data.token}{"\n"}') && echo $TOKEN;
 
 ```
 
@@ -40,7 +40,7 @@ oc get secret $SECRET_NAME -o jsonpath='{.data.token}{"\n"}';
 
 Depending on your cluster's authentication provider setup, the token will usually be a JWT. You can use [this tool](https://jwt.io) to test your token is valid. JWTs always start with `eyJhb`.
 
-It's possible the token may be base64 encoded one extra time. In this case, the token will start with `ZXlKaG`. You will have to decode it using an online tool or `echo "$ENCODED_TOKEN" | base64 -d` before pasting it into the secret.
+It's possible the token may be base64 encoded one extra time. In this case, the token will start with `ZXlKaG`. You will have to decode it using an online tool or `echo $TOKEN | base64 -d` before pasting it into the secret.
 
 ## Configuring the Service Account
 
