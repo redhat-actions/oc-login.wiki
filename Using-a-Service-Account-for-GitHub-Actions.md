@@ -36,6 +36,8 @@ export ENCODED_TOKEN=$(oc get secret $SECRET_NAME -o jsonpath='{.data.token}{"\n
 export TOKEN=$(echo $ENCODED_TOKEN | base64 -d) && echo $TOKEN
 ```
 
+Refer to [Troubleshooting Tokens](#troubleshooting-tokens) below.
+
 ### Windows Version
 
 On Windows, this batch script can be used. 
