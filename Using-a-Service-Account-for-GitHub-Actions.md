@@ -46,7 +46,7 @@ export TOKEN=$(echo $ENCODED_TOKEN | base64 -d) && echo $TOKEN
 <details>
 <summary>Windows (batch)</summary>
 
-Save the following into a `.batch` file and run it.
+Save the following into a `.bat` file and run it.
 ```batch
 @echo off 
 rem First, name your Service Account (the Kubernetes shortname is "sa") and create it.
