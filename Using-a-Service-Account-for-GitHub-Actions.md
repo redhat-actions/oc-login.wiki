@@ -19,6 +19,11 @@ The disadvantage of this approach is that it requires elevated permissions in or
 ## Creating the Service Account
 Also see [How can I create a Service Account for Scripted Access?](https://cookbook.openshift.org/accessing-an-openshift-cluster/how-can-i-create-a-service-account-for-scripted-access.html).
 
+<details>
+<summary>bash version</summary>
+
+Paste the following into a `bash` prompt or script file.
+
 ```bash
 # First, name your Service Account (the Kubernetes shortname is "sa")
 export SA=github-action-sa
@@ -36,10 +41,10 @@ export ENCODED_TOKEN=$(oc get secret $SECRET_NAME -o jsonpath='{.data.token}{"\n
 export TOKEN=$(echo $ENCODED_TOKEN | base64 -d) && echo $TOKEN
 ```
 
-Refer to [Troubleshooting Tokens](#troubleshooting-tokens) below.
+</details>
 
 <details>
-<summary>Windows batch version</summary>
+<summary>batch version</summary>
 
 Save the following into a `.batch` file and run it.
 ```batch
