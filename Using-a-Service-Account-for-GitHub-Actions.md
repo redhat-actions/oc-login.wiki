@@ -7,7 +7,7 @@
 
 ## Background
 
-When logging in to a Kubernetes cluster from an automated environment, it is recommended to use a functional Service Account rather than personal credentials. See [Managing Service Accounts](https://kubernetes.io/docs/reference/access-authn-authz/service-accounts-admin/).
+When logging in to a Kubernetes cluster from an automated environment, it is recommended to use a functional Service Account rather than personal credentials. See [Managing Service Accounts](https://kubernetes.io/docs/reference/access-authn-authz/service-accounts-admin/), and [Service Account Tokens](https://kubernetes.io/docs/reference/access-authn-authz/authentication/#service-account-tokens).
 
 The advantages of this approach are:
 - Service Account tokens do not expire, resolving the problem of [constantly needing to log in](https://cookbook.openshift.org/accessing-an-openshift-cluster/why-do-i-keep-having-to-login-from-the-command-line.html).
