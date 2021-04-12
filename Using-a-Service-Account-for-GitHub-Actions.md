@@ -31,16 +31,18 @@ export SECRETS=$(oc get sa $SA -o jsonpath='{.secrets[*].name}{"\n"}') && echo $
 # Select the one with "token" in the name - the other is for the container registry.
 export SECRET_NAME=$(printf "%s\n" $SECRETS | grep "token") && echo $SECRET_NAME
 
-# Finally, get the token from the secret. See the Troubleshooting note below to check if your token will work.
-export TOKEN=$(oc get secret $SECRET_NAME -o jsonpath='{.data.token}{"\n"}') && echo $TOKEN;
-
+# Get the token from the secret. 
+export ENCODED_TOKEN=$(oc get secret $SECRET_NAME -o jsonpath='{.data.token}{"\n"}') && echo $ENCODED_TOKEN;
+export TOKEN=$(echo $TOKEN | base64 -d) && echo $TOKEN
 ```
 
 ### Troubleshooting Tokens
 
-Depending on your cluster's authentication provider setup, the token will usually be a JWT. You can use [this tool](https://jwt.io) to test your token is valid. JWTs always start with `eyJhb`.
+The Service Account Token will be a JWT. You can use [this tool](https://jwt.io) to test your token is valid. JWTs always start with `eyJhb`.
 
-It's possible the token may be base64 encoded one extra time. In this case, the token will start with `ZXlKaG`. You will have to decode it using an online tool or `echo $TOKEN | base64 -d` before pasting it into the secret.
+If the token is retrieved using `oc describe secret` then it will be decoded and will be a valid JWT. 
+
+Alternatively, if the token is retrieved using `oc get secret -o yaml` then it will still be base64 encoded. In this case, the token will start with `ZXlKaG`. You will have to decode it using an online tool or `echo $TOKEN | base64 -d` before pasting it into the GitHub secret.
 
 ## Configuring the Service Account
 
