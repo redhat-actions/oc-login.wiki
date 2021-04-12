@@ -41,7 +41,7 @@ Refer to [Troubleshooting Tokens](#troubleshooting-tokens) below.
 <details>
 <summary>Windows batch version</summary>
 
-On Windows, this batch script can be used. 
+Save the following into a `.batch` file and run it.
 ```batch
 @echo off 
 rem First, name your Service Account (the Kubernetes shortname is "sa") and create it.
