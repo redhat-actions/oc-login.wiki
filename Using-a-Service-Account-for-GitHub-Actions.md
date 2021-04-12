@@ -36,8 +36,10 @@ export ENCODED_TOKEN=$(oc get secret $SECRET_NAME -o jsonpath='{.data.token}{"\n
 export TOKEN=$(echo $ENCODED_TOKEN | base64 -d) && echo $TOKEN
 ```
 
-On windows, this script can be used. 
-```
+### Windows Version
+
+On Windows, this batch script can be used. 
+```batch
 @echo off 
 rem First, name your Service Account (the Kubernetes shortname is "sa") and create it.
 set SA=github-action-sa 
