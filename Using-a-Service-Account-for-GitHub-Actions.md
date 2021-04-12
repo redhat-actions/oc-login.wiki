@@ -25,7 +25,7 @@ export SA=github-action-sa
 # and create it.
 oc create sa $SA
 
-# Now, we have to find the `name` of the secret in which the Service Account's apiserver token is stored.
+# Now, we have to find the name of the secret in which the Service Account's apiserver token is stored.
 # The following command will output two secrets. 
 export SECRETS=$(oc get sa $SA -o jsonpath='{.secrets[*].name}{"\n"}') && echo $SECRETS
 # Select the one with "token" in the name - the other is for the container registry.
