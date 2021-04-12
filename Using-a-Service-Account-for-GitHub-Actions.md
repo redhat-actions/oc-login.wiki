@@ -33,7 +33,7 @@ export SECRET_NAME=$(printf "%s\n" $SECRETS | grep "token") && echo $SECRET_NAME
 
 # Get the token from the secret. 
 export ENCODED_TOKEN=$(oc get secret $SECRET_NAME -o jsonpath='{.data.token}{"\n"}') && echo $ENCODED_TOKEN;
-export TOKEN=$(echo $TOKEN | base64 -d) && echo $TOKEN
+export TOKEN=$(echo $ENCODED_TOKEN | base64 -d) && echo $TOKEN
 ```
 
 ### Troubleshooting Tokens
