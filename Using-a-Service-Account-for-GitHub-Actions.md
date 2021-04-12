@@ -42,7 +42,9 @@ The Service Account Token will be a JWT. You can use [this tool](https://jwt.io)
 
 If the token is retrieved using `oc describe secret` then it will be decoded and will be a valid JWT. 
 
-Alternatively, if the token is retrieved using `oc get secret -o yaml` then it will be base64 encoded an extra time (as Kubernetes secret values are). In this case, the token will start with `ZXlKaG`. You will have to decode it using an online tool or `echo $TOKEN | base64 -d` before pasting it into the GitHub secret.
+Alternatively, if the token is retrieved using `oc get secret -o yaml` then it will be base64 encoded an extra time (as Kubernetes secret values are). In this case, the token will start with `ZXlKaG`. 
+
+You will have to decode it using an online tool or `echo $TOKEN | base64 -d`, and test it is a valid JWT before pasting it into the GitHub secret.
 
 ## Configuring the Service Account
 
