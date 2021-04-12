@@ -20,7 +20,7 @@ The disadvantage of this approach is that it requires elevated permissions in or
 Also see [How can I create a Service Account for Scripted Access?](https://cookbook.openshift.org/accessing-an-openshift-cluster/how-can-i-create-a-service-account-for-scripted-access.html).
 
 <details>
-<summary><h3>Linux/MacOS (sh) version</h3></summary>
+<summary>Linux/MacOS (sh)</summary>
 
 Paste the following into a `bash` or `sh` prompt or script file.
 
@@ -44,7 +44,7 @@ export TOKEN=$(echo $ENCODED_TOKEN | base64 -d) && echo $TOKEN
 </details>
 
 <details>
-<summary><h3>Windows (batch) version</h3></summary>
+<summary>Windows (batch)</summary>
 
 Save the following into a `.batch` file and run it.
 ```batch
