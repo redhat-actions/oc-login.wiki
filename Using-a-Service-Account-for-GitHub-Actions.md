@@ -40,6 +40,9 @@ Refer to [Troubleshooting Tokens](#troubleshooting-tokens) below.
 
 ### Windows Version
 
+<summary>Windows (batch) version</summary>
+<details>
+
 On Windows, this batch script can be used. 
 ```batch
 @echo off 
@@ -69,6 +72,8 @@ del tmp.secret tmp.per_line tmp.secret_name tmp.secret_name tmp.token  tmp.data
 echo TOKEN is %TOKEN% and is in your clipboard
 echo|set /p=%TOKEN%| clip
 ``` 
+
+</details>
 
 ### Troubleshooting Tokens
 
