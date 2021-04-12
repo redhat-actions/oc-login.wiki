@@ -38,10 +38,8 @@ export TOKEN=$(echo $ENCODED_TOKEN | base64 -d) && echo $TOKEN
 
 Refer to [Troubleshooting Tokens](#troubleshooting-tokens) below.
 
-### Windows Version
-
-<summary>Windows (batch) version</summary>
 <details>
+<summary>Windows batch version</summary>
 
 On Windows, this batch script can be used. 
 ```batch
