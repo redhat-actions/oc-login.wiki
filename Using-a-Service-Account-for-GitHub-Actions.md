@@ -14,8 +14,6 @@ The advantages of this approach are:
 - Developers working on workflow automation do not have to worry about securing personal credentials.
 - Service Account tokens can be trivially revoked without disrupting a specific user.
 
-The disadvantage of this approach is that it requires elevated permissions in order to grant the Service Account the roles it needs.
-
 ## Creating the Service Account
 Also see [How can I create a Service Account for Scripted Access?](https://cookbook.openshift.org/accessing-an-openshift-cluster/how-can-i-create-a-service-account-for-scripted-access.html).
 
@@ -98,12 +96,13 @@ If you receive permissions errors when running `oc policy` commands, ask your cl
 
 Think about what permissions your action's Service Account needs, and what namespaces it may need those permissions in.
 
-For example, to allow your Service Account to have full `edit` permissions:
+See `oc get clusterrole` for the list of ClusterRoles you can add to the Service Account.
+See `oc describe clusterrole edit` for what those permissions include.
+
+For example, to allow your Service Account to have user-level `edit` permissions:
 ```bash
 oc policy add-role-to-user edit -z $SA
 ```
-
-See `oc describe clusterrole edit` for what those permissions include.
 
 With the necessary permissions configured, you can now use the Service Account in your workflows.
 
@@ -113,3 +112,5 @@ If you want to revoke the Service Account's access, simply delete it.
 ```bash
 oc delete sa $SA
 ```
+
+You can also delete specific secrets that contain Service Account Tokens to revoke tokens without deleting the Service Account.
