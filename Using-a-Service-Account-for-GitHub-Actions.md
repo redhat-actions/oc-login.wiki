@@ -26,7 +26,7 @@ Paste the following into a `bash` or `sh` prompt or script file.
 
 ```sh
 # First, name your Service Account (the Kubernetes shortname is "sa")
-export SA=github-action-sa
+export SA=github-actions-sa
 # and create it.
 oc create sa $SA
 
@@ -50,7 +50,7 @@ Save the following into a `.bat` file and run it.
 ```batch
 @echo off 
 rem First, name your Service Account (the Kubernetes shortname is "sa") and create it.
-set SA=github-action-sa 
+set SA=github-actions-sa 
 oc create sa %SA%
 
 rem Now, we have to find the `name` of the secret in which the Service Account's apiserver token is stored.
